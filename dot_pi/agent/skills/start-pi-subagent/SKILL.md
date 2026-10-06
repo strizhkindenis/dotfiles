@@ -8,9 +8,8 @@ description: >-
 
 # Start a Pi subagent
 
-Use this skill for the mechanics of launching one bounded task in a fresh Pi
-process. The parent agent remains responsible for overall coordination and
-verification.
+Use this skill when launching one bounded task in a fresh Pi process. The
+parent remains responsible for coordination, integration, and verification.
 
 ## Prepare the process
 
@@ -26,6 +25,8 @@ verification.
    isolation is specifically required.
 
 ## Launch once and return a concise result
+
+Launch one child for one outcome. Do not delegate final orchestration.
 
 Run through a subshell so the parent directory is unchanged. Replace the
 placeholder with one concrete, bounded task and include relevant findings,

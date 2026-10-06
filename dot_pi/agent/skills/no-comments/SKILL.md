@@ -7,7 +7,7 @@ description: >-
 
 # No comments
 
-Add no comments: doc, inline, block, or TODO.
+When editing source code, add no comments: doc, inline, block, or TODO.
 
 Rationale:
 

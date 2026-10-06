@@ -6,9 +6,10 @@ description: >-
   followed by idiomatic quality (cargo clippy).
 ---
 
-# Skill: `rust-verify`
+# Rust verification
 
-Never blend compilation correctness with code style.
+Run both gates after Rust changes. Never blend compilation correctness with
+code style.
 Execute this skill in two strictly sequential phases:
 
 1. Correctness Gate: (`cargo check`) — Is the program valid Rust?
@@ -17,8 +18,7 @@ Execute this skill in two strictly sequential phases:
 
 ## Phase 1: Correctness Gate (`cargo check`)
 
-This ensures that the project source files contain only valid Rust
-code that will compile.
+This checks that the project source files contain valid Rust code.
 
 ```bash
 cargo check --all-targets --all-features
@@ -26,9 +26,8 @@ cargo check --all-targets --all-features
 
 ## Phase 2: Quality Gate (`cargo clippy`)
 
-Enforce idiomatic conventions, detect common anti-patterns. Even if we have
-correct Rust code we need to make sure the code is of highest quality,
-which aids in future maintainability.
+Enforce idiomatic conventions and detect common anti-patterns after the
+correctness gate passes.
 
 ```bash
 cargo clippy --all-targets --all-features -- -D warnings

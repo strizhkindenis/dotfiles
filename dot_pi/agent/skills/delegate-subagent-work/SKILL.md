@@ -8,6 +8,9 @@ description: >-
 
 # Delegate work to a subagent
 
+Use this skill before delegating. Keep delegation bounded; the parent owns
+integration, verification, and the final report.
+
 Use this skill to decide what work belongs in a separate Pi process. For
 launch-command details, follow the `start-pi-subagent` skill.
 
@@ -65,7 +68,8 @@ independent children in parallel only when they cannot edit shared files or
 depend on each other's work. Otherwise run them sequentially.
 
 When the child finishes, the parent must inspect the relevant diff and status,
-confirm checks, resolve integration, and report the final outcome. A child's
+confirm that reported checks actually ran, resolve integration, and report the
+final outcome. A child's
 claim is not verification. For launch syntax, trust handling, and command
 examples, follow `start-pi-subagent`.
 

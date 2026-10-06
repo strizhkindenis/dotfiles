@@ -7,13 +7,18 @@ description: >-
 
 # Git commits
 
+Use this skill when preparing or creating a commit. Inspect the worktree first;
+preserve unrelated changes and never commit secrets.
+
 ## Commit messages
 
-- Use the imperative mood: “Add login validation,” not “Added…” or “Adds…”.
+- Use the imperative mood: “Add login validation,” not “Added…” or
+  “Adds…”.
 - Keep the subject concise, ideally under 50 characters.
 - Describe what changed and why; avoid implementation minutiae.
-- Follow the repository’s established convention. If none exists, a common
-  format is `type(scope): summary`, such as `fix(api): handle empty response`.
+- Follow the repository’s established convention. If none exists, use a
+  format such as `type(scope): summary`, for example
+  `fix(api): handle empty response`.
 - Add a body when context or motivation is not obvious. Separate it from the
   subject with a blank line, and wrap prose sensibly.
 - Reference relevant issues when useful, for example `Fixes #123`.
@@ -21,6 +26,7 @@ description: >-
 ## Commit hygiene
 
 - Make each commit small, focused, and atomic: one logical change per commit.
+- Stage only the files belonging to that change.
 - Keep commits buildable and testable when practical.
 - Avoid mixing unrelated refactors, formatting, dependency updates, or feature
   work.

@@ -7,15 +7,19 @@ description: >-
 
 # Commit each task
 
+Use this skill after completing a coherent task that changes tracked files. Do
+not commit unrelated or pre-existing work.
+
 A task is one coherent piece of work. It may require edits to multiple files,
 but the edits together should accomplish a single task.
 
 After completing a task that changes tracked project files:
 
-1. Review the diff and verify that all changes belong to that task.
+1. Inspect `git status` and the full diff.
 2. Run relevant checks when practical.
-3. Stage the task's changes and create one focused commit, following the
-   repository's commit message conventions.
+3. Stage only the task's changes.
+4. Inspect the staged diff.
+5. Create one focused commit using the repository's message conventions.
 
 Do not combine unrelated tasks in one commit. If unrelated work is already
 present, preserve it and stage only the changes for the completed task.

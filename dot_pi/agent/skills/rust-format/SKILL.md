@@ -7,8 +7,10 @@ description: >-
 
 # Rust format
 
-Format all packages and modules across the project:
+After Rust edits, run:
 
 ```bash
-cargo fmt --all
+cargo fmt --all -- --check
 ```
+
+If the check fails, run `cargo fmt --all`, then rerun the check.
