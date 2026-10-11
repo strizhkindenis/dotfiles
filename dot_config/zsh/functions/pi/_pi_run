@@ -42,12 +42,12 @@ linux*)
 darwin*)
 	;;
 esac
-local new_hash="$(
-	{
-		sha256sum "$containerfile"
-		printf '%s\n' "${build_args[@]}" "${run_envs[@]}"
-	} | sha256sum | awk '{print $1}'
-)"
+local hash_command=sha256sum
+command -v "$hash_command" >/dev/null || hash_command=shasum
+local new_hash="$({
+	"$hash_command" "$containerfile"
+	printf '%s\n' "${build_args[@]}" "${run_envs[@]}"
+} | "$hash_command" | awk '{print $1}')"
 local old_hash="$(
 	podman inspect "$image" \
 		--format '{{index .Config.Labels "pi-hash"}}' \
@@ -68,10 +68,16 @@ local -a home_mounts=(
 	"$cargo_home"
 	"$rustup_home"
 	"$flutter_home"
-	"$HOME/.pi/agent/skills"
 	"$HOME/.gitconfig"
 )
-local -a vol_args
+local pi_volume="pi-agent"
+# podman volume create "$pi_volume" >/dev/null || return 1
+local skills_dir="$HOME/.pi/agent/skills"
+mkdir -p "$skills_dir" || return 1
+local -a vol_args=(
+	-v "$pi_volume:$user_home/.pi:U"
+	-v "$skills_dir:$user_home/.pi/agent/skills:ro"
+)
 for m in "${home_mounts[@]}"; do
 	[[ -e $m ]] || continue
 	vol_args+=(-v "$m:$user_home/${m#"$HOME/"}")
@@ -91,6 +97,5 @@ podman run --rm -it \
 	"${vol_args[@]}" \
 	"${display_args[@]}" \
 	-v "$workdir:$workdir" \
-	-v pi-agent:$user_home/.pi \
 	"$image" \
 	"$@"
